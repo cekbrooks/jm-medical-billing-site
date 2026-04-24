@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JM Medical Billing &amp; Appeals LLC — Precision with Heart</title>
+<meta name="description" content="Medical billing, claims management, denials & appeals, credentialing, and notary services for healthcare providers. Led by Jennifer Maney, A.A., CPCS, CPC-A." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bone: #EFE8D8;
+    --bone-soft: #E8E0CE;
+    --bone-deep: #D9D0BB;
+    --ink: #101010;
+    --ink-soft: #1D1D1D;
+    --ink-fade: rgba(16,16,16,0.6);
+    --ink-faint: rgba(16,16,16,0.4);
+    --rule: rgba(16,16,16,0.14);
+    --accent: #C4341E;
+    --accent-deep: #8F2415;
+    --mustard: #C8A951;
+    --serif: 'Fraunces', ui-serif, Georgia, serif;
+    --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --max: 1360px;
+    --pad: clamp(20px, 4vw, 56px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+  img, svg { display: block; max-width: 100%; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--ink); color: var(--bone); }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--bone);
+    border-bottom: 1px solid var(--rule);
+    backdrop-filter: saturate(1.1);
+  }
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    gap: 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+  .brand-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    font-weight: 400;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .nav-links a { position: relative; padding: 4px 0; }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .35s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-cta {
+    border: 1px solid var(--ink);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background .2s ease, color .2s ease;
+  }
+  .nav-cta:hover { background: var(--ink); color: var(--bone); }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: clamp(60px, 12vw, 140px) 0 clamp(40px, 8vw, 96px);
+    position: relative;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    margin-bottom: clamp(32px, 6vw, 64px);
+  }
+  .hero-meta .center { text-align: center; color: var(--ink); }
+  .hero-meta .right { text-align: right; }
+  @media (max-width: 720px) {
+    .hero-meta { grid-template-columns: 1fr; text-align: left; }
+    .hero-meta .center, .hero-meta .right { text-align: left; }
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(52px, 10.5vw, 176px);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    margin: 0;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero-title .it { font-style: italic; font-weight: 300; }
+  .hero-title .accent { color: var(--accent); font-style: italic; font-weight: 400; }
+  .hero-title .underline {
+    display: inline-block;
+    position: relative;
+    padding: 0 2px;
+  }
+  .hero-title .underline::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0.04em;
+    height: 0.08em;
+    background: var(--accent);
+    transform-origin: left;
+    animation: underline 1.8s cubic-bezier(.2,.7,.2,1) 0.8s both;
+  }
+  @keyframes underline {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .hero-sub {
+    margin-top: clamp(28px, 5vw, 56px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 80px);
+    align-items: end;
+  }
+  .hero-sub p {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 42ch;
+    margin: 0;
+  }
+  .hero-sub p em { font-style: italic; color: var(--accent-deep); }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 720px) {
+    .hero-sub { grid-template-columns: 1fr; }
+    .hero-actions { justify-content: flex-start; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 26px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--ink); color: var(--bone); }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bone); }
+  .btn .arrow { display: inline-block; transition: transform .3s ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .hero .reveal { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero .reveal.d1 { animation-delay: .1s; }
+  .hero .reveal.d2 { animation-delay: .4s; }
+  .hero .reveal.d3 { animation-delay: .9s; }
+  .hero .reveal.d4 { animation-delay: 1.2s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  /* ---------- Ticker ---------- */
+  .ticker {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--ink);
+    color: var(--bone);
+    overflow: hidden;
+    padding: 22px 0;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: marquee 42s linear infinite;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(24px, 3.6vw, 44px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .ticker-track span { display: inline-flex; align-items: center; gap: 60px; }
+  .ticker-track .sep {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- Section chrome ---------- */
+  section { padding: clamp(80px, 12vw, 160px) 0; }
+  .section-head {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 64px;
+    align-items: baseline;
+  }
+  .section-head .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5.4vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 18ch;
+  }
+  .section-head h2 em { font-style: italic; color: var(--accent); font-weight: 400; }
+  @media (max-width: 720px) {
+    .section-head { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  /* ---------- About section ---------- */
+  .about {
+    background: var(--bone);
+  }
+  .about-body {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(40px, 7vw, 100px);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .about-body { grid-template-columns: 1fr; }
+  }
+
+  /* Portrait treatment — editorial duotone */
+  .portrait-col {
+    position: sticky;
+    top: 100px;
+  }
+  @media (max-width: 900px) { .portrait-col { position: static; } }
+
+  .portrait-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: 0 30px 80px -20px rgba(16,16,16,0.28);
+  }
+  .portrait-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    filter: grayscale(1) contrast(1.18) brightness(1.02);
+    mix-blend-mode: screen;
+    opacity: 0.95;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s ease;
+  }
+  .portrait-wrap:hover img {
+    transform: scale(1.03);
+    filter: grayscale(0.85) contrast(1.1) brightness(1.05);
+  }
+  .portrait-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(165deg, rgba(196,52,30,0.0) 50%, rgba(196,52,30,0.20) 100%),
+      linear-gradient(0deg, rgba(16,16,16,0.15) 0%, transparent 30%);
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .portrait-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .portrait-frame {
+    position: relative;
+    padding: 10px;
+  }
+  .portrait-frame::before {
+    content: "";
+    position: absolute;
+    top: -14px; left: -14px;
+    width: 64px; height: 64px;
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+    pointer-events: none;
+  }
+  .portrait-frame::after {
+    content: "";
+    position: absolute;
+    bottom: -14px; right: -14px;
+    width: 64px; height: 64px;
+    border-bottom: 1px solid var(--ink);
+    border-right: 1px solid var(--ink);
+    pointer-events: none;
+  }
+  .portrait-caption {
+    margin-top: 28px;
+    display: grid;
+    gap: 10px;
+  }
+  .portrait-caption .name {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 2vw, 30px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .portrait-caption .name em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .portrait-caption .role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+  }
+  .portrait-caption .creds {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 6px;
+  }
+  .portrait-caption .creds span {
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--bone-soft);
+  }
+
+  .about-copy .pull {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 3.4vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 40px;
+    max-width: 22ch;
+  }
+  .about-copy .pull em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .about-copy p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 0 22px;
+  }
+  .about-copy .dropcap::first-letter {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 4.2em;
+    float: left;
+    line-height: 0.85;
+    padding: 8px 14px 0 0;
+    color: var(--accent);
+  }
+  .about-values {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  @media (max-width: 720px) { .about-values { grid-template-columns: 1fr; gap: 24px; } }
+  .about-values .val .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    margin-bottom: 10px;
+  }
+  .about-values .val h4 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .about-values .val h4 em { font-style: italic; color: var(--accent); }
+  .about-values .val p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Services ---------- */
+  .services {
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .services .section-head { border-bottom-color: rgba(239,232,216,0.15); }
+  .services .section-head .label { color: rgba(239,232,216,0.5); }
+  .services .section-head h2 em { color: var(--mustard); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(239,232,216,0.15);
+  }
+  @media (max-width: 820px) { .services-grid { grid-template-columns: 1fr; } }
+  .service {
+    padding: 48px 32px 56px;
+    border-bottom: 1px solid rgba(239,232,216,0.15);
+    border-right: 1px solid rgba(239,232,216,0.15);
+    position: relative;
+    transition: background .35s ease;
+    overflow: hidden;
+  }
+  .services-grid .service:nth-child(2n) { border-right: none; }
+  @media (max-width: 820px) {
+    .service { border-right: none; padding: 40px 0; }
+  }
+  .service:hover { background: rgba(239,232,216,0.04); }
+  .service .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(239,232,216,0.5);
+    margin-bottom: 40px;
+  }
+  .service h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .service h3 em { font-style: italic; color: var(--mustard); }
+  .service p {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 44ch;
+    color: rgba(239,232,216,0.75);
+    margin: 0 0 28px;
+  }
+  .service ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .service li {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid rgba(239,232,216,0.25);
+    border-radius: 999px;
+    color: rgba(239,232,216,0.8);
+  }
+  .service.notary {
+    grid-column: 1 / -1;
+    border-right: none;
+    background: linear-gradient(90deg, rgba(200,169,81,0.08), transparent 60%);
+  }
+  .service.notary h3 em { color: var(--accent); }
+
+  /* ---------- Pull quote ---------- */
+  .pullquote {
+    padding: clamp(100px, 14vw, 180px) 0;
+    background: var(--bone);
+    position: relative;
+  }
+  .pullquote blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(32px, 5vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+  .pullquote blockquote::before {
+    content: "\201C";
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1em;
+    color: var(--accent);
+    line-height: 0;
+    display: inline-block;
+    transform: translateY(0.1em);
+    margin-right: 0.08em;
+  }
+  .pullquote .sig {
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pullquote .sig .line { display: inline-block; width: 40px; height: 1px; background: var(--ink); }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    background: var(--bone-soft);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  @media (max-width: 820px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    padding: 56px 24px;
+    border-right: 1px solid var(--rule);
+    text-align: left;
+  }
+  .stat:last-child { border-right: none; }
+  @media (max-width: 820px) {
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  }
+  .stat .num {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 6.5vw, 92px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .stat .num .plus { color: var(--accent); }
+  .stat .label {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    max-width: 24ch;
+    line-height: 1.6;
+  }
+
+  /* ---------- Process ---------- */
+  .process { background: var(--bone); }
+  .process-list { display: grid; gap: 0; }
+  .process-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 1.4fr;
+    gap: 48px;
+    padding: 44px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+  }
+  .process-item:last-child { border-bottom: 1px solid var(--rule); }
+  .process-item .step {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--ink-fade);
+  }
+  .process-item h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 2.8vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .process-item h3 em { font-style: italic; color: var(--accent); }
+  .process-item p {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 52ch;
+  }
+  @media (max-width: 820px) {
+    .process-item { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background: var(--ink);
+    color: var(--bone);
+    padding: clamp(100px, 14vw, 180px) 0;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(40px, 8vw, 120px);
+    align-items: end;
+  }
+  .contact h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 6.5vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .contact h2 em { font-style: italic; color: var(--accent); }
+  .contact .sidebar {
+    display: grid;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(239,232,216,0.6);
+  }
+  .contact .sidebar .block strong {
+    display: block;
+    color: var(--bone);
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .contact .sidebar .big {
+    font-family: var(--serif);
+    font-style: normal;
+    font-weight: 400;
+    font-size: clamp(22px, 2.2vw, 32px);
+    text-transform: none;
+    letter-spacing: -0.015em;
+    color: var(--bone);
+    line-height: 1.1;
+    display: inline-block;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(239,232,216,0.3);
+    transition: border-color .25s ease, color .25s ease;
+    word-break: break-word;
+  }
+  .contact .sidebar .big:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 900px) {
+    .contact-inner { grid-template-columns: 1fr; }
+  }
+
+  .contact .cta-row {
+    margin-top: 48px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .contact .btn-primary { background: var(--bone); color: var(--ink); }
+  .contact .btn-primary:hover { background: var(--accent); color: var(--bone); }
+  .contact .btn-ghost { border-color: rgba(239,232,216,0.4); color: var(--bone); }
+  .contact .btn-ghost:hover { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--ink);
+    color: rgba(239,232,216,0.55);
+    padding: 32px 0;
+    border-top: 1px solid rgba(239,232,216,0.1);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .foot-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  [data-reveal].in { opacity: 1; transform: translateY(0); }
+  [data-reveal-delay="1"] { transition-delay: .1s; }
+  [data-reveal-delay="2"] { transition-delay: .22s; }
+  [data-reveal-delay="3"] { transition-delay: .34s; }
+  [data-reveal-delay="4"] { transition-delay: .46s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    [data-reveal] { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="JM Medical Billing & Appeals LLC">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>JM Billing &amp; Appeals</span>
+      <span class="brand-sub">LLC · Since 2026</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Book a Consultation</a>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-meta">
+      <div class="reveal d1">JM Medical Billing &amp; Appeals LLC</div>
+      <div class="center reveal d1"><span class="eyebrow"><span class="dot"></span>Volume 01 · 2026</span></div>
+      <div class="right reveal d1">Billing · Appeals · Credentialing · Notary</div>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="reveal d2">Precision with </span><span class="reveal d3 accent">heart</span><span class="reveal d3">.</span><br>
+      <span class="reveal d3">Where </span><span class="reveal d4 it">compassion</span><br>
+      <span class="reveal d4">meets collections.</span>
+    </h1>
+
+    <div class="hero-sub">
+      <p class="reveal d4">
+        Expert <em>medical billing, claims management,</em> and <em>appeals support</em> for healthcare providers — led by a certified coding &amp; credentialing specialist who treats every claim like it matters. Because it does.
+      </p>
+      <div class="hero-actions reveal d4">
+        <a class="btn btn-primary" href="#contact">Book a consultation <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#services">See services</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== TICKER ========== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>
+      Medical&nbsp;Billing <span class="sep"></span>
+      Claims&nbsp;Follow-Up <span class="sep"></span>
+      Denials&nbsp;&amp;&nbsp;Appeals <span class="sep"></span>
+      Provider&nbsp;Credentialing <span class="sep"></span>
+      Eligibility&nbsp;Verification <span class="sep"></span>
+      Compliance <span class="sep"></span>
+      Notary&nbsp;Services <span class="sep"></span>
+    </span>
+    <span>
+      Medical&nbsp;Billing <span class="sep"></span>
+      Claims&nbsp;Follow-Up <span class="sep"></span>
+      Denials&nbsp;&amp;&nbsp;Appeals <span class="sep"></span>
+      Provider&nbsp;Credentialing <span class="sep"></span>
+      Eligibility&nbsp;Verification <span class="sep"></span>
+      Compliance <span class="sep"></span>
+      Notary&nbsp;Services <span class="sep"></span>
+    </span>
+  </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label" data-reveal>01 / About</div>
+      <h2 data-reveal data-reveal-delay="1">Led by a specialist who knows the work <em>from the inside.</em></h2>
+    </div>
+
+    <div class="about-body">
+      <div class="portrait-col" data-reveal>
+        <div class="portrait-frame">
+          <div class="portrait-wrap">
+            <img src="https://jmbillingandappeals.com/wp-content/uploads/2026/02/Headshot-683x1024.png" alt="Jennifer Maney, Founder of JM Medical Billing &amp; Appeals LLC" loading="lazy" />
+          </div>
+        </div>
+        <div class="portrait-caption">
+          <div class="role">Founder &amp; Principal</div>
+          <div class="name">Jennifer <em>Maney</em></div>
+          <div class="creds">
+            <span>A.A.</span>
+            <span>CPCS</span>
+            <span>CPC-A</span>
+            <span>Medical Billing &amp; Coding</span>
+            <span>Credentialing Specialist</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="pull" data-reveal data-reveal-delay="1">
+          A billing company founded on the belief that <em>every claim deserves care,</em> and every provider deserves a partner.
+        </p>
+        <p class="dropcap" data-reveal data-reveal-delay="2">
+          JM Medical Billing &amp; Appeals LLC was built to help healthcare providers navigate the real complexity behind the scenes — credentialing, billing, claims follow-up, and appeals — with accuracy, integrity, and unmistakable care. It's a small practice by design. The work is detail-heavy, and details are the point.
+        </p>
+        <p data-reveal data-reveal-delay="3">
+          Founder Jennifer Maney brings deep experience in Medicaid-heavy and multi-state environments, paired with a background in human services and healthcare operations. That mix — compliance expertise and a genuine service mindset — is what lets the firm resolve denials, lift reimbursement, and keep providers clean with payers, without passing the administrative weight back to the practice.
+        </p>
+        <p data-reveal data-reveal-delay="4">
+          The company's approach is deliberately hands-on: thorough claims handling, persistent follow-up, and a dedicated point of contact who actually knows your practice. Fully insured. Confidential. Detail-focused. Always.
+        </p>
+
+        <div class="about-values">
+          <div class="val" data-reveal>
+            <div class="label">Value · 01</div>
+            <h4>Precision with <em>heart</em></h4>
+            <p>The numbers matter. The people behind them matter more. Both get the attention they deserve.</p>
+          </div>
+          <div class="val" data-reveal data-reveal-delay="1">
+            <div class="label">Value · 02</div>
+            <h4>Integrity <em>by default</em></h4>
+            <p>Compliance-first work, transparent reporting, and clean books — not because it's required, because it's how we practice.</p>
+          </div>
+          <div class="val" data-reveal data-reveal-delay="2">
+            <div class="label">Value · 03</div>
+            <h4>Persistence, <em>politely</em></h4>
+            <p>Denials get appealed. A/R gets followed. Every dollar is chased with the same tone you'd want answering your front desk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label" data-reveal>02 / Services</div>
+      <h2 data-reveal data-reveal-delay="1">Five disciplines. <em>One specialist team.</em></h2>
+    </div>
+
+    <div class="services-grid">
+      <article class="service" data-reveal>
+        <div class="num">01 · Medical Billing &amp; Claims</div>
+        <h3>Claims <em>submitted clean.</em> Followed every step.</h3>
+        <p>Comprehensive billing support, accurate claim submission, and persistent AR follow-up. Every receivable is accounted for and every payer conversation is documented.</p>
+        <ul>
+          <li>Claim Submission</li>
+          <li>AR Management</li>
+          <li>Payment Posting</li>
+          <li>Reporting</li>
+        </ul>
+      </article>
+
+      <article class="service" data-reveal data-reveal-delay="1">
+        <div class="num">02 · Denials &amp; Appeals</div>
+        <h3>Denials <em>researched,</em> appealed, recovered.</h3>
+        <p>Specialized denials research and resolution paired with expert appeals support. We identify denial patterns, build effective appeal strategies, and work to recover revenue most practices write off.</p>
+        <ul>
+          <li>Denial Analysis</li>
+          <li>Appeal Drafting</li>
+          <li>Payer Negotiation</li>
+          <li>Pattern Resolution</li>
+        </ul>
+      </article>
+
+      <article class="service" data-reveal>
+        <div class="num">03 · Eligibility &amp; Compliance</div>
+        <h3>Clean records. <em>Clean payers.</em></h3>
+        <p>Eligibility verification, coordination of benefits review, Medicaid-focused billing and payer research, telehealth billing support, and documentation review with compliance-focused follow-up.</p>
+        <ul>
+          <li>Eligibility Checks</li>
+          <li>COB Review</li>
+          <li>Medicaid Research</li>
+          <li>Telehealth Billing</li>
+        </ul>
+      </article>
+
+      <article class="service" data-reveal data-reveal-delay="1">
+        <div class="num">04 · Credentialing &amp; Enrollment</div>
+        <h3>CAQH to re-val, <em>start to finish.</em></h3>
+        <p>CAQH profile setup and maintenance, payer enrollment tracking, Medicare and Medicaid re-validation, NPI and tax ID verification, and documentation coordination — all handled end-to-end.</p>
+        <ul>
+          <li>CAQH Setup</li>
+          <li>Payer Enrollment</li>
+          <li>Medicare / Medicaid Re-val</li>
+          <li>NPI / Tax ID</li>
+        </ul>
+      </article>
+
+      <article class="service notary" data-reveal>
+        <div class="num">05 · Notary Services</div>
+        <h3>Notary, <em>online or in person.</em></h3>
+        <p>Reliable notary services for personal, business, and healthcare-related documents. Online appointments available for eligible documents, with professional support at every step.</p>
+        <ul>
+          <li>Online Notary</li>
+          <li>In-Person Appointments</li>
+          <li>Healthcare Documents</li>
+          <li>Business &amp; Personal</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PULL QUOTE ========== -->
+<section class="pullquote">
+  <div class="wrap">
+    <blockquote data-reveal>
+      Precision with heart. Where compassion meets collections.
+    </blockquote>
+    <div class="sig" data-reveal data-reveal-delay="1"><span class="line"></span> JM Medical Billing &amp; Appeals LLC</div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats" aria-label="By the numbers">
+  <div class="wrap stats-grid">
+    <div class="stat" data-reveal>
+      <div class="num">1:1</div>
+      <div class="label">Dedicated account lead. Not a ticket queue.</div>
+    </div>
+    <div class="stat" data-reveal data-reveal-delay="1">
+      <div class="num" data-count="50"><span class="val">0</span><span class="plus">+</span></div>
+      <div class="label">Specialties &amp; states served across Medicaid-heavy environments.</div>
+    </div>
+    <div class="stat" data-reveal data-reveal-delay="2">
+      <div class="num">100<span class="plus">%</span></div>
+      <div class="label">Fully insured. Confidential support. HIPAA-aware operations.</div>
+    </div>
+    <div class="stat" data-reveal data-reveal-delay="3">
+      <div class="num">A<span class="plus">+</span></div>
+      <div class="label">Detail-focused service. Compliance-first workflow.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label" data-reveal>03 / Process</div>
+      <h2 data-reveal data-reveal-delay="1">From intake to <em>reimbursement.</em></h2>
+    </div>
+
+    <div class="process-list">
+      <div class="process-item" data-reveal>
+        <div class="step">A · Inquiry</div>
+        <h3>Start with the <em>Service Evaluation.</em></h3>
+        <p>Every engagement begins with the Client Inquiry &amp; Service Evaluation form — a short intake that lets us understand your specialty, payers, EHR, and pain points before we ever propose a plan.</p>
+      </div>
+
+      <div class="process-item" data-reveal>
+        <div class="step">B · Consultation</div>
+        <h3>A real conversation, <em>not a pitch deck.</em></h3>
+        <p>We walk through your current billing workflow, credentialing status, denial patterns, and reimbursement gaps. You leave knowing exactly what we'd do and why.</p>
+      </div>
+
+      <div class="process-item" data-reveal>
+        <div class="step">C · Onboard</div>
+        <h3>Integrate with <em>what you already have.</em></h3>
+        <p>We plug into your EHR, PMS, and existing workflow. Credentialing is squared away. CAQH is clean. Eligibility runs are in place. No forced migrations, no drama.</p>
+      </div>
+
+      <div class="process-item" data-reveal>
+        <div class="step">D · Operate</div>
+        <h3>Monthly reporting. <em>Quarterly reviews.</em></h3>
+        <p>Transparent monthly reports, a dedicated point of contact, and quarterly deep-dive reviews. You know exactly what's billed, what's paid, and what's being appealed — in plain English.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div>
+      <div class="eyebrow" data-reveal style="color: rgba(239,232,216,0.5); margin-bottom: 40px;"><span class="dot"></span>04 / Start Here</div>
+      <h2 data-reveal data-reveal-delay="1">Book a consultation <em>or an online notary session.</em></h2>
+      <div class="cta-row" data-reveal data-reveal-delay="2">
+        <a class="btn btn-primary" href="tel:+13305484503">Call (330) 548-4503 <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="mailto:JMMedicalBillingAppealsLLC@gmail.com">Email the team</a>
+      </div>
+    </div>
+
+    <div class="sidebar" data-reveal data-reveal-delay="2">
+      <div class="block">
+        <strong>By phone</strong>
+        <a class="big" href="tel:+13305484503">(330) 548-4503</a>
+      </div>
+      <div class="block">
+        <strong>By email</strong>
+        <a class="big" href="mailto:JMMedicalBillingAppealsLLC@gmail.com">JMMedicalBillingAppealsLLC<br>@gmail.com</a>
+      </div>
+      <div class="block">
+        <strong>Hours</strong>
+        Mon – Fri · 9:00 AM – 5:00 PM EST
+      </div>
+      <div class="block">
+        <strong>Online</strong>
+        Client Inquiry &amp;<br>Service Evaluation Form
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 JM Medical Billing &amp; Appeals LLC</div>
+    <div>Fully Insured · Confidential · Detail-Focused</div>
+    <div>HIPAA-Aware · v.2026</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // Stat count-up
+  const countEls = document.querySelectorAll('[data-count]');
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      const valEl = el.querySelector('.val');
+      const duration = 1400;
+      const start = performance.now();
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        valEl.textContent = Math.round(target * eased);
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countIO.observe(el));
+
+  // Subtle parallax on hero title
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const heroTitle = document.querySelector('.hero-title');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroTitle.style.transform = `translateY(${y * 0.06}px)`;
+      }
+    }, { passive: true });
+  }
+</script>
+
+</body>
+</html>
